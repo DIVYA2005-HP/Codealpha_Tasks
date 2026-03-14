@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftStore</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <img  class="background-img" src="images/image1.png" alt="CraftStore" class="background">
+    <div class="card">
+        <h1>CraftStore</h1>
+        <p>Celebrate art, craft, and creativity.</p>
+
+
+        <form class="signup-form" onsubmit="window.location.href='login.html'; return false;">
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit">Create account</button>
+        </form>
+
+        <div class="small">
+            Already have an account? <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

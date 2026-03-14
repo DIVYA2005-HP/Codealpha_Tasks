@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VIBE Reels</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* MAIN CONTENT FIX */
+
+.main-content{
+margin-left:220px;   /* space for sidebar */
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:30px;
+}
+
+
+/* REELS SECTION */
+
+.reels-full{
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+
+/* REELS COLUMN */
+
+.reels-column{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:30px;
+width:400px;
+}
+
+
+/* REEL CARD */
+
+.reel-item{
+width:100%;
+background:white;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+overflow:hidden;
+}
+
+
+/* VIDEO */
+
+.reel-item video{
+width:100%;
+display:block;
+}
+
+
+/* ACTION BUTTONS */
+
+.reel-actions{
+display:flex;
+justify-content:space-around;
+padding:10px;
+}
+
+.reel-actions button{
+border:none;
+background:#222;
+color:white;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+font-size:14px;
+transition:0.3s;
+}
+
+.reel-actions button:hover{
+transform:scale(1.05);
+}
+
+
+/* COMMENTS */
+
+.comment-section{
+padding:10px;
+}
+
+.comment-input{
+width:70%;
+padding:6px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.hidden{
+display:none;
+}
+
+
+/* TITLE */
+
+.section-title{
+text-align:center;
+margin-bottom:20px;
+}
+</style>
+</head>
+
+<body class="dashboard-body">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2 class="logo">VIBE</h2>
+
+<ul>
+<li><a href="dashboard.html">🏠 Home</a></li>
+<li><a href="reels.html" class="active">🎬 Reels</a></li>
+<li><a href="profile.html">👤 Profile</a></li>
+<li><a href="notifications.html">🔔 Notifications</a></li>
+</ul>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<section class="reels-full">
+
+<h2 class="section-title" >🎥 Vibe Reels</h2>
+
+<div class="reels-column">
+
+<!-- REEL TEMPLATE -->
+<div class="reel-item">
+
+<video controls>
+<source src="images/video2.mp4" type="video/mp4">
+</video>
+
+<div class="reel-actions">
+<button onclick="likePost(this)">❤️ Like</button>
+<button onclick="toggleComment(this)">💬 Comment</button>
+<button onclick="shareReel()">🔗 Share</button>
+</div>
+
+<div class="comment-section hidden">
+<input type="text" class="comment-input" placeholder="Write a comment...">
+<button onclick="addComment(this)">Post</button>
+<div class="comments-list"></div>
+</div>
+
+</div>
+
+
+<div class="reel-item">
+
+<video controls>
+<source src="images/video1.mp4" type="video/mp4">
+</video>
+
+<div class="reel-actions">
+<button onclick="likePost(this)">❤️ Like</button>
+<button onclick="toggleComment(this)">💬 Comment</button>
+<button onclick="shareReel()">🔗 Share</button>
+</div>
+
+<div class="comment-section hidden">
+<input type="text" class="comment-input" placeholder="Write a comment...">
+<button onclick="addComment(this)">Post</button>
+<div class="comments-list"></div>
+</div>
+
+</div>
+
+
+<div class="reel-item">
+
+<video controls>
+<source src="images/video3.mp4" type="video/mp4">
+</video>
+
+<div class="reel-actions">
+<button onclick="likePost(this)">❤️ Like</button>
+<button onclick="toggleComment(this)">💬 Comment</button>
+<button onclick="shareReel()">🔗 Share</button>
+</div>
+
+<div class="comment-section hidden">
+<input type="text" class="comment-input" placeholder="Write a comment...">
+<button onclick="addComment(this)">Post</button>
+<div class="comments-list"></div>
+</div>
+
+</div>
+
+
+<div class="reel-item">
+
+<video controls>
+<source src="images/video4.mp4" type="video/mp4">
+</video>
+
+<div class="reel-actions">
+<button onclick="likePost(this)">❤️ Like</button>
+<button onclick="toggleComment(this)">💬 Comment</button>
+<button onclick="shareReel()">🔗 Share</button>
+</div>
+
+<div class="comment-section hidden">
+<input type="text" class="comment-input" placeholder="Write a comment...">
+<button onclick="addComment(this)">Post</button>
+<div class="comments-list"></div>
+</div>
+
+</div>
+
+
+<div class="reel-item">
+
+<video controls>
+<source src="images/video5.mp4" type="video/mp4">
+</video>
+
+<div class="reel-actions">
+<button onclick="likePost(this)">❤️ Like</button>
+<button onclick="toggleComment(this)">💬 Comment</button>
+<button onclick="shareReel()">🔗 Share</button>
+</div>
+
+<div class="comment-section hidden">
+<input type="text" class="comment-input" placeholder="Write a comment...">
+<button onclick="addComment(this)">Post</button>
+<div class="comments-list"></div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* LIKE BUTTON */
+
+function likePost(btn){
+
+if(btn.innerText==="❤️ Like"){
+btn.innerText="💖 Liked";
+btn.style.background="hotpink";
+}else{
+btn.innerText="❤️ Like";
+btn.style.background="#222";
+}
+
+}
+
+/* COMMENT TOGGLE */
+
+function toggleComment(btn){
+
+let commentSection = btn.parentElement.nextElementSibling;
+commentSection.classList.toggle("hidden");
+
+}
+
+/* ADD COMMENT */
+
+function addComment(btn){
+
+let input = btn.previousElementSibling;
+let text = input.value;
+
+if(text==="") return;
+
+let list = btn.nextElementSibling;
+
+let p = document.createElement("p");
+p.innerText="👤 "+text;
+
+list.appendChild(p);
+
+input.value="";
+
+}
+
+/* SHARE */
+
+function shareReel(){
+
+navigator.clipboard.writeText(window.location.href);
+alert("Reel link copied! Share it.");
+
+}
+
+</script>
+
+</body>
+</html>

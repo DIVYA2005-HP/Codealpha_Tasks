@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Account Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2 class="logo">VibeSphere</h2>
+
+<ul class="menu">
+<li><a href="dashboard.html">🏠 Home</a></li>
+<li><a href="reels.html">🎬 Reels</a></li>
+<li><a href="profile.html">👤 Profile</a></li>
+<li><a href="notifications.html">🔔 Notifications</a></li>
+<li><a href="messages.html">💬 Messages</a></li>
+<li><a href="settings.html">⚙ Settings</a></li>
+</ul>
+
+</div>
+
+<div class="main-content">
+
+<h2>Account Settings</h2>
+
+<div class="post">
+
+<h3>Edit Profile</h3>
+<input type="text" placeholder="Username">
+<input type="email" placeholder="Email">
+<button>Update Profile</button>
+
+</div>
+
+<div class="post">
+
+<h3>Change Password</h3>
+<input type="password" placeholder="Old Password">
+<input type="password" placeholder="New Password">
+<button>Change Password</button>
+
+</div>
+
+<div class="post">
+
+<h3>Privacy</h3>
+<button>Make Account Private</button>
+
+</div>
+
+<div class="post">
+
+<h3>Logout</h3>
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

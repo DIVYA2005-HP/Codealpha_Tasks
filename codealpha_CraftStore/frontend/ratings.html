@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratings & Reviews - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ratings-page">
+  <!-- Animated Background -->
+  <div class="ratings-bg">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+    <div class="bg-shape shape-4"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="navbar-logo">🎨</div>
+      <div class="navbar-title">
+        <h2>CraftStore</h2>
+        <p>Handmade Creations</p>
+      </div>
+    </div>
+    <div class="navbar-actions">
+      <div class="cart-icon" title="Shopping Cart">🛒</div>
+      <div class="profile-dropdown">
+        <button class="profile-btn" id="profileBtn" title="User Profile">👤</button>
+        <div class="profile-menu" id="profileMenu" aria-hidden="true">
+          <div class="profile-menu-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info">
+              <p class="profile-name" id="profileName">User Name</p>
+              <p class="profile-email" id="profileEmail">user@example.com</p>
+            </div>
+          </div>
+          <div class="profile-menu-divider"></div>
+          <button class="profile-menu-item" onclick="window.location.href='dashboard.html'">🏠 Dashboard</button>
+          <button class="profile-menu-item" onclick="viewProfile()">👁️ View Profile</button>
+          <button class="profile-menu-item" onclick="editProfile()">✏️ Edit Profile</button>
+          <button class="profile-menu-item" onclick="viewSettings()">⚙️ Settings</button>
+          <button class="profile-menu-item" onclick="viewOrders()">📦 My Orders</button>
+          <button class="profile-menu-item" onclick="viewFavorites()">❤️ Favorites</button>
+          <div class="profile-menu-divider"></div>
+          <button class="profile-menu-item logout-item" onclick="logout()">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="ratings-container">
+    <!-- Page Header -->
+    <div class="ratings-header">
+      <h1>✨ Ratings & Reviews</h1>
+      <p>Explore what customers say about our handcrafted items</p>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="ratings-filter">
+      <button class="rating-filter-btn active" onclick="filterByRating('all')">All Items</button>
+      <button class="rating-filter-btn" onclick="filterByRating('5')">⭐⭐⭐⭐⭐ 5 Stars</button>
+      <button class="rating-filter-btn" onclick="filterByRating('4')">⭐⭐⭐⭐ 4 Stars</button>
+      <button class="rating-filter-btn" onclick="filterByRating('3')">⭐⭐⭐ 3 Stars</button>
+      <button class="rating-filter-btn" onclick="filterByRating('below3')">Below 3 Stars</button>
+    </div>
+
+    <!-- Items with Ratings Grid -->
+    <div class="item-ratings-grid" id="itemRatingsGrid">
+      <!-- Items will be populated here -->
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="review-modal" id="reviewModal" aria-hidden="true">
+    <div class="review-modal-overlay" id="reviewModalOverlay"></div>
+    <div class="review-modal-card">
+      <div class="review-modal-header">
+        <h2 id="reviewModalTitle">Item Reviews</h2>
+        <button class="review-modal-close" onclick="closeReviewModal()">✕</button>
+      </div>
+      <div class="review-modal-body" id="reviewModalBody">
+        <!-- Reviews will be populated here -->
+      </div>
+      <div class="review-modal-footer">
+        <button class="review-add-btn" onclick="toggleAddReview()">➕ Add Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Review Form Modal -->
+  <div class="add-review-modal" id="addReviewModal" aria-hidden="true">
+    <div class="add-review-modal-overlay" id="addReviewModalOverlay"></div>
+    <div class="add-review-modal-card">
+      <div class="add-review-modal-header">
+        <h2>Add Your Review</h2>
+        <button class="add-review-modal-close" onclick="toggleAddReview()">✕</button>
+      </div>
+      <form class="add-review-form" onsubmit="submitReview(event)">
+        <div class="form-group">
+          <label for="reviewRating">Rating</label>
+          <div class="rating-input">
+            <button type="button" class="star-btn" data-rating="1" onclick="setRating(1)">⭐</button>
+            <button type="button" class="star-btn" data-rating="2" onclick="setRating(2)">⭐</button>
+            <button type="button" class="star-btn" data-rating="3" onclick="setRating(3)">⭐</button>
+            <button type="button" class="star-btn" data-rating="4" onclick="setRating(4)">⭐</button>
+            <button type="button" class="star-btn" data-rating="5" onclick="setRating(5)">⭐</button>
+            <input type="hidden" id="reviewRating" value="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reviewTitle">Review Title</label>
+          <input type="text" id="reviewTitle" placeholder="e.g., Excellent Quality & Fast Delivery" required>
+        </div>
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea id="reviewText" placeholder="Share your experience with this item..." rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="reviewerName">Your Name (Optional)</label>
+          <input type="text" id="reviewerName" placeholder="Anonymous">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" onclick="toggleAddReview()">Cancel</button>
+          <button type="submit" class="submit-btn">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="logout-modal" id="logoutModal" aria-hidden="true">
+    <div class="logout-modal-overlay" id="logoutModalOverlay"></div>
+    <div class="logout-modal-card">
+      <h2>Are you sure you want to logout?</h2>
+      <p>You will be redirected to the login page.</p>
+      <div class="logout-modal-actions">
+        <button id="logoutYesBtn" class="logout-yes-btn">Yes</button>
+        <button id="logoutNoBtn" class="logout-no-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample items data with ratings and reviews
+    const itemsData = [
+      {
+        id: 1,
+        name: 'Wooden Jewelry Box',
+        category: 'handicraft',
+        rating: 5,
+        reviewCount: 48,
+        image: 'https://images.unsplash.com/photo-1582803112160-1e4418e285a1?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Sarah M.', rating: 5, title: 'Beautiful and Well-Crafted', text: 'The wooden jewelry box exceeded my expectations. The carving is intricate and the velvet lining is soft. Perfect gift!' },
+          { name: 'John D.', rating: 5, title: 'Excellent Quality', text: 'Very impressed with the quality and craftsmanship. Arrived safely and looks exactly as described.' },
+          { name: 'Priya S.', rating: 4, title: 'Great Product', text: 'Good quality box, though slightly smaller than expected. Still very happy with the purchase.' },
+          { name: 'Michael T.', rating: 5, title: 'Stunning Craftsmanship', text: 'This is one of the most beautiful pieces I own. The detail work is incredible and it arrived perfectly packaged.' },
+          { name: 'Ritika P.', rating: 5, title: '100% Satisfied', text: 'Exactly what I was looking for! The wood feels premium and the finish is flawless. Highly recommended!' },
+          { name: 'David C.', rating: 5, title: 'Perfect for Gifting', text: 'Bought this as a wedding gift and they absolutely loved it. Great quality and presentation.' },
+          { name: 'Anjali K.', rating: 4, title: 'Very Good', text: 'Beautiful piece. Minor scratches on arrival but nothing major. Customer service was helpful.' }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Abstract Acrylic Painting',
+        category: 'painting',
+        rating: 5,
+        reviewCount: 32,
+        image: 'https://plus.unsplash.com/premium_photo-1671466571647-f4c872e34978?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Emma W.', rating: 5, title: 'Stunning Artwork', text: 'This painting is absolutely stunning! The colors are vibrant and the artist\'s style is unique. Adds great character to my living room.' },
+          { name: 'David K.', rating: 5, title: 'Professional Quality', text: 'The acrylic work is professionally done. Canvas quality is high and the piece is exactly as shown in photos.' },
+          { name: 'Anjali R.', rating: 4, title: 'Very Good', text: 'Beautiful painting, though took longer to arrive than expected.' },
+          { name: 'Robert H.', rating: 5, title: 'Contemporary Masterpiece', text: 'Absolutely love this abstract piece. The composition is excellent and it transforms any room instantly.' },
+          { name: 'Lisa V.', rating: 5, title: 'Vibrant and Bold', text: 'The colors pop beautifully! This is exactly what I wanted for my modern apartment. Fantastic quality!' }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Hand-Thrown Ceramic Pot',
+        category: 'handicraft',
+        rating: 4,
+        reviewCount: 26,
+        image: 'https://images.unsplash.com/photo-1608110546381-a29025c9e878?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Lisa T.', rating: 4, title: 'Beautiful Craft', text: 'The ceramic pot is handmade and you can really see the artisan\'s touch. Very sturdy and beautiful glaze.' },
+          { name: 'Rajesh K.', rating: 4, title: 'Good Quality', text: 'Good quality ceramic pot. Perfect for storing items or as decoration.' },
+          { name: 'Marcus P.', rating: 5, title: 'Exceptional', text: 'Exceeded expectations! The craftsmanship is incredible.' },
+          { name: 'Sophia L.', rating: 4, title: 'Artisan Touch', text: 'You can feel the handmade quality in this piece. Beautiful glaze work and very durable.' },
+          { name: 'Vikram J.', rating: 5, title: 'Perfect for Plants', text: 'Using this for my plants and it looks amazing. Great drainage holes and sturdy construction.' }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Watercolor Landscape',
+        category: 'painting',
+        rating: 5,
+        reviewCount: 55,
+        image: 'https://images.unsplash.com/photo-1719339838369-619290bd5feb?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Sophie L.', rating: 5, title: 'Peaceful & Beautiful', text: 'This watercolor painting brings such a peaceful feel to the room. The mountain landscape is serene and well-executed.' },
+          { name: 'Thomas B.', rating: 5, title: 'Masterpiece', text: 'Absolutely wonderful piece. The artist captured the essence of nature beautifully.' },
+          { name: 'Nisha A.', rating: 5, title: 'Highly Recommended', text: 'Best purchase ever! The watercolor work is delicate and beautiful.' },
+          { name: 'Amelia G.', rating: 5, title: 'Calming Masterpiece', text: 'This painting is so calming! The watercolor technique is exquisite with perfect blending of colors.' },
+          { name: 'Christopher M.', rating: 5, title: 'Nature at its Best', text: 'The artist beautifully captured the essence of nature. This piece is in my favorites collection.' },
+          { name: 'Prerna D.', rating: 5, title: 'Simply Gorgeous', text: 'Absolutely gorgeous! Every detail is perfect. Worth every penny!' }
+        ]
+      },
+      {
+        id: 5,
+        name: 'Macramé Wall Hanging',
+        category: 'handicraft',
+        rating: 5,
+        reviewCount: 41,
+        image: 'https://images.unsplash.com/photo-1632761644913-0da6105863cb?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Olivia G.', rating: 5, title: 'Perfect Wall Decor', text: 'The macramé wall hanging is exactly what I was looking for. Beautiful knots and great quality cotton cord.' },
+          { name: 'Kumar V.', rating: 5, title: 'Excellent', text: 'Very well made. The texture and quality are outstanding.' },
+          { name: 'Hannah J.', rating: 4, title: 'Nice Addition', text: 'Great macramé piece. Fits perfectly with my bohemian aesthetic.' },
+          { name: 'Natasha K.', rating: 5, title: 'Boho Vibes', text: 'Love this macramé! The knots are tight and precise. Perfect for my bedroom.' },
+          { name: 'Ravi S.', rating: 5, title: 'Excellent Quality', text: 'Bought this for my living room and it looks fantastic. Quality is top-notch.' },
+          { name: 'Jessica M.', rating: 5, title: 'Amazing Detail', text: 'The detail work is amazing! Such a unique and beautiful piece. Highly recommend!' }
+        ]
+      },
+      {
+        id: 6,
+        name: 'Oil Painting Portrait',
+        category: 'painting',
+        rating: 5,
+        reviewCount: 67,
+        image: 'https://images.unsplash.com/photo-1681235853905-036b51f11e8c?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Michelle R.', rating: 5, title: 'Incredible Detail', text: 'The oil painting portrait is incredible! The detail and color palette are professional. This is a true work of art.' },
+          { name: 'Alexander P.', rating: 5, title: 'Museum Quality', text: 'Museum quality artwork. The artist\'s skill is evident in every brushstroke.' },
+          { name: 'Zara N.', rating: 5, title: 'Stunning', text: 'Absolutely stunning portrait. Best piece I own.' },
+          { name: 'Elena V.', rating: 5, title: 'Exceptionally Talented', text: 'The artist shows exceptional talent. The portrait is lifelike and beautiful. Couldn\'t be happier!' },
+          { name: 'Ashok S.', rating: 5, title: 'Gallery Worthy', text: 'This could hang in a gallery! The brushwork is superb and colors are perfectly blended.' },
+          { name: 'Beatrice P.', rating: 5, title: 'True Masterpiece', text: 'A true masterpiece! This is one of the best pieces I\'ve ever purchased. Simply magnificent!' },
+          { name: 'Nathan K.', rating: 5, title: 'Unbelievable Quality', text: 'The quality is unbelievable. Every detail is captured perfectly. Worth every cent!' }
+        ]
+      },
+      {
+        id: 7,
+        name: 'Handwoven Decorative Basket',
+        category: 'handicraft',
+        rating: 4,
+        reviewCount: 33,
+        image: 'https://images.unsplash.com/photo-1607629155006-2391d17b940f?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Carlos H.', rating: 4, title: 'Beautiful & Functional', text: 'The basket is both beautiful and functional. Great for storage and adds a nice rustic touch to the room.' },
+          { name: 'Deepika S.', rating: 4, title: 'Good Quality', text: 'Quality handwoven basket. Perfect for organizing.' },
+          { name: 'Brian O.', rating: 3, title: 'Average', text: 'Good basket, but slightly more expensive than expected.' },
+          { name: 'Priya M.', rating: 5, title: 'Rustic Charm', text: 'Absolutely love this basket! The weaving is intricate and it looks perfect in my hallway.' },
+          { name: 'Kevin L.', rating: 4, title: 'Great Storage', text: 'Very practical and looks great. Using it to store magazines and blankets.' }
+        ]
+      },
+      {
+        id: 8,
+        name: 'Contemporary Mixed Media Art',
+        category: 'painting',
+        rating: 5,
+        reviewCount: 44,
+        image: 'https://plus.unsplash.com/premium_photo-1756137116440-0a2b0bf8c3bf?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Victoria C.', rating: 5, title: 'Unique & Creative', text: 'The mixed media art is unique and creative. The combination of paint, collage, and texture creates visual depth.' },
+          { name: 'James M.', rating: 5, title: 'Impressive', text: 'Very impressive piece. Great for anyone who appreciates contemporary art.' },
+          { name: 'Asha K.', rating: 5, title: 'Love It', text: 'Absolutely love it! Unique and beautiful.' },
+          { name: 'Marcus T.', rating: 5, title: 'Three-Dimensional Charm', text: 'The texture and depth of this piece is incredible. Modern yet warm.' },
+          { name: 'Elena R.', rating: 5, title: 'Conversation Starter', text: 'This artwork is a fantastic conversation starter. Everyone asks about it!' }
+        ]
+      },
+      {
+        id: 9,
+        name: 'Handcrafted Leather Wallet',
+        category: 'handicraft',
+        rating: 5,
+        reviewCount: 59,
+        image: 'https://images.unsplash.com/photo-1638410644502-e622c5c11e61?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Christopher S.', rating: 5, title: 'Premium Quality', text: 'Premium leather wallet with excellent craftsmanship. This wallet will last for years.' },
+          { name: 'Neha T.', rating: 5, title: 'Best Wallet Ever', text: 'Best leather wallet I\'ve owned. Quality is exceptional.' },
+          { name: 'Ryan B.', rating: 5, title: 'Highly Recommended', text: 'Great wallet! Premium leather and great design.' },
+          { name: 'Daniel W.', rating: 5, title: 'Investment Piece', text: 'This wallet is an investment piece. The leather is supple and it\'s already aging beautifully!' },
+          { name: 'Sophia H.', rating: 5, title: 'Perfect Gift', text: 'Gave this as a gift and the recipient loves it. Quality is undeniable.' },
+          { name: 'Arjun P.', rating: 5, title: 'Exceptional', text: 'Exceptional craftsmanship! The leather feels premium and the stitching is precise.' },
+          { name: 'Lucia M.', rating: 5, title: 'Worth Every Rupee', text: 'So worth it! This wallet looks and feels amazing. Best purchase!' }
+        ]
+      },
+      {
+        id: 10,
+        name: 'Floral Oil Painting',
+        category: 'painting',
+        rating: 5,
+        reviewCount: 38,
+        image: 'https://images.unsplash.com/photo-1748724353331-51722ac1e39d?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Felicity D.', rating: 5, title: 'Exquisite Florals', text: 'The floral oil painting is exquisite. The vibrant flowers and detailed brushwork are stunning.' },
+          { name: 'Sanjay L.', rating: 5, title: 'Beautiful Work', text: 'Beautiful oil painting. Great attention to detail.' },
+          { name: 'Laura E.', rating: 4, title: 'Very Good', text: 'Very good floral painting. Lovely colors and composition.' },
+          { name: 'Isabelle R.', rating: 5, title: 'Botanical Beauty', text: 'The botanical detail is breathtaking! This painting brings life and color to my study.' },
+          { name: 'Rajesh N.', rating: 5, title: 'Gallery Quality', text: 'Gallery quality work! The artist has captured the essence of each flower beautifully.' }
+        ]
+      },
+      {
+        id: 11,
+        name: 'Artistic Wood Carving',
+        category: 'handicraft',
+        rating: 5,
+        reviewCount: 51,
+        image: 'https://media.istockphoto.com/id/473127362/photo/chinese-dragon-sculpture.jpg',
+        reviews: [
+          { name: 'George W.', rating: 5, title: 'Masterful Carving', text: 'Masterful wood carving with intricate details. The teak wood is beautiful and the craftsmanship is exceptional.' },
+          { name: 'Priya M.', rating: 5, title: 'Incredible Detail', text: 'Incredible detail and skill. This is a true work of art.' },
+          { name: 'Igor K.', rating: 5, title: 'Excellent', text: 'Excellent wood carving. Very impressed.' },
+          { name: 'Kavya S.', rating: 5, title: 'Masterpiece', text: 'This carving is a masterpiece! The artist has captured such fine details. Currently displayed in my living room.' },
+          { name: 'Thomas R.', rating: 5, title: 'Museum Quality', text: 'Museum quality craftsmanship. The wood is premium and the carving is impeccable.' },
+          { name: 'Anaya K.', rating: 5, title: 'Stunning Detail Work', text: 'The detail work is absolutely stunning! This piece is a showstopper!' }
+        ]
+      },
+      {
+        id: 12,
+        name: 'Modern Digital Art Print',
+        category: 'painting',
+        rating: 4,
+        reviewCount: 29,
+        image: 'https://images.unsplash.com/photo-1769120062128-da53fc05d94d?w=400&auto=format&fit=crop&q=60',
+        reviews: [
+          { name: 'Patricia A.', rating: 4, title: 'Nice Modern Print', text: 'Nice modern digital art print. Good colors and quality paper. A bit smaller than expected though.' },
+          { name: 'Vikram Y.', rating: 4, title: 'Good Quality', text: 'Good quality print on archival paper.' },
+          { name: 'Natalie H.', rating: 4, title: 'Satisfactory', text: 'Good print quality and vibrant colors.' },
+          { name: 'Aaron P.', rating: 5, title: 'Contemporary Perfection', text: 'Love this contemporary print! The colors are vibrant and the archival paper quality is excellent.' },
+          { name: 'Mira T.', rating: 4, title: 'Modern Touch', text: 'Great modern piece for contemporary spaces. Quality printing is solid.' }
+        ]
+      }
+    ];
+
+    let currentItemId = null;
+    let userReviews = JSON.parse(localStorage.getItem('craftstore_user_reviews')) || {};
+
+    function renderItemRatings() {
+      const grid = document.getElementById('itemRatingsGrid');
+      grid.innerHTML = '';
+
+      itemsData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-rating-card';
+        card.setAttribute('data-rating', item.rating);
+        
+        const stars = '⭐'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+        const avgRating = ((item.reviews.reduce((sum, r) => sum + r.rating, 0) / item.reviews.length) || item.rating).toFixed(1);
+        
+        card.innerHTML = `
+          <div class="item-rating-image" style="background-image: url('${item.image}')"></div>
+          <div class="item-rating-content">
+            <h3 class="item-rating-name">${item.name}</h3>
+            <div class="item-rating-overall">
+              <div class="rating-stars">${stars}</div>
+              <span class="rating-value">${avgRating}</span>
+              <span class="review-count">(${item.reviews.length} reviews)</span>
+            </div>
+            <p class="item-rating-category">${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</p>
+            <button class="view-reviews-btn" onclick="openReviewModal(${item.id})">View Reviews →</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openReviewModal(itemId) {
+      currentItemId = itemId;
+      const item = itemsData.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('reviewModalTitle').textContent = `Reviews for ${item.name}`;
+      
+      const reviewBody = document.getElementById('reviewModalBody');
+      reviewBody.innerHTML = '';
+
+      // Show "Write Your Review" section at the top
+      const writeReviewBox = document.createElement('div');
+      writeReviewBox.className = 'write-review-box';
+      const avgRating = ((item.reviews.reduce((sum, r) => sum + r.rating, 0) / item.reviews.length) || item.rating).toFixed(1);
+      const stars = '⭐'.repeat(Math.round(avgRating)) + '☆'.repeat(5 - Math.round(avgRating));
+      
+      writeReviewBox.innerHTML = `
+        <div class="write-review-header">
+          <h3>📝 Share Your Experience</h3>
+          <p>Help others discover quality handcrafted items</p>
+        </div>
+        <div class="write-review-stats">
+          <div class="stat-item">
+            <span class="stat-value">${avgRating}</span>
+            <span class="stat-label">Avg Rating</span>
+            <div class="stat-stars">${stars}</div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">${item.reviews.length}</span>
+            <span class="stat-label">Customer Reviews</span>
+          </div>
+        </div>
+        <div class="write-review-prompt">
+          <p>Have you purchased this item? Share your honest review and help our community!</p>
+          <button class="write-review-btn" onclick="toggleAddReview()">Write Your Review</button>
+        </div>
+      `;
+      reviewBody.appendChild(writeReviewBox);
+
+      // Add a divider
+      const divider = document.createElement('div');
+      divider.style.height = '1px';
+      divider.style.background = '#e0e0e0';
+      divider.style.margin = '16px 0';
+      reviewBody.appendChild(divider);
+
+      // Show existing reviews
+      const reviewsTitle = document.createElement('h4');
+      reviewsTitle.style.marginTop = '0';
+      reviewsTitle.style.color = '#333';
+      reviewsTitle.style.fontSize = '16px';
+      reviewsTitle.style.fontWeight = '700';
+      reviewsTitle.textContent = `✨ Customer Reviews (${item.reviews.length})`;
+      reviewBody.appendChild(reviewsTitle);
+
+      item.reviews.forEach(review => {
+        const reviewEl = document.createElement('div');
+        reviewEl.className = 'review-item';
+        const stars = '⭐'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+        reviewEl.innerHTML = `
+          <div class="review-header">
+            <div class="review-user">${review.name}</div>
+            <div class="review-rating">${stars}</div>
+          </div>
+          <div class="review-title">${review.title}</div>
+          <div class="review-text">${review.text}</div>
+        `;
+        reviewBody.appendChild(reviewEl);
+      });
+
+      // Show user's review if exists
+      if (userReviews[itemId]) {
+        const userReviewDivider = document.createElement('div');
+        userReviewDivider.style.height = '1px';
+        userReviewDivider.style.background = '#f0f0f0';
+        userReviewDivider.style.margin = '12px 0';
+        reviewBody.appendChild(userReviewDivider);
+
+        const userReviewTitle = document.createElement('h4');
+        userReviewTitle.style.marginTop = '12px';
+        userReviewTitle.style.color = '#ffa500';
+        userReviewTitle.style.fontSize = '14px';
+        userReviewTitle.style.fontWeight = '700';
+        userReviewTitle.textContent = '👤 Your Review';
+        reviewBody.appendChild(userReviewTitle);
+
+        const userReview = userReviews[itemId];
+        const userReviewEl = document.createElement('div');
+        userReviewEl.className = 'review-item user-review';
+        const stars = '⭐'.repeat(userReview.rating) + '☆'.repeat(5 - userReview.rating);
+        userReviewEl.innerHTML = `
+          <div class="review-header">
+            <div class="review-user">${userReview.name || 'Anonymous'}</div>
+            <div class="review-rating">${stars}</div>
+          </div>
+          <div class="review-title">${userReview.title}</div>
+          <div class="review-text">${userReview.text}</div>
+          <button class="delete-review-btn" onclick="deleteReview(${itemId})">Delete Review</button>
+        `;
+        reviewBody.appendChild(userReviewEl);
+      }
+
+      const modal = document.getElementById('reviewModal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('reviewModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      toggleAddReview(true);
+    }
+
+    function toggleAddReview(close = false) {
+      const modal = document.getElementById('addReviewModal');
+      if (close) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      } else {
+        modal.classList.toggle('open');
+        const isOpen = modal.classList.contains('open');
+        modal.setAttribute('aria-hidden', !isOpen);
+      }
+    }
+
+    function setRating(rating) {
+      document.getElementById('reviewRating').value = rating;
+      document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+        btn.classList.toggle('selected', idx < rating);
+      });
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+      
+      const rating = parseInt(document.getElementById('reviewRating').value);
+      const title = document.getElementById('reviewTitle').value;
+      const text = document.getElementById('reviewText').value;
+      const name = document.getElementById('reviewerName').value || 'Anonymous';
+
+      if (rating === 0) {
+        alert('Please select a rating');
+        return;
+      }
+
+      userReviews[currentItemId] = { rating, title, text, name };
+      localStorage.setItem('craftstore_user_reviews', JSON.stringify(userReviews));
+
+      alert('Thank you for your review!');
+      
+      // Reset form
+      document.getElementById('reviewRating').value = 0;
+      document.getElementById('reviewTitle').value = '';
+      document.getElementById('reviewText').value = '';
+      document.getElementById('reviewerName').value = '';
+      document.querySelectorAll('.star-btn').forEach(btn => btn.classList.remove('selected'));
+
+      toggleAddReview(true);
+      openReviewModal(currentItemId);
+    }
+
+    function deleteReview(itemId) {
+      if (confirm('Are you sure you want to delete your review?')) {
+        delete userReviews[itemId];
+        localStorage.setItem('craftstore_user_reviews', JSON.stringify(userReviews));
+        openReviewModal(itemId);
+      }
+    }
+
+    function filterByRating(rating) {
+      const cards = document.querySelectorAll('.item-rating-card');
+      const buttons = document.querySelectorAll('.rating-filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        const cardRating = parseInt(card.getAttribute('data-rating'));
+        if (rating === 'all') {
+          card.style.display = 'flex';
+        } else if (rating === 'below3') {
+          card.style.display = cardRating < 3 ? 'flex' : 'none';
+        } else {
+          card.style.display = cardRating === parseInt(rating) ? 'flex' : 'none';
+        }
+      });
+    }
+
+    // Navbar handlers
+    function logout() {
+      const logoutModal = document.getElementById('logoutModal');
+      logoutModal.classList.add('open');
+      logoutModal.setAttribute('aria-hidden', 'false');
+    }
+
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+
+    function loadUserProfile() {
+      const userData = JSON.parse(localStorage.getItem('craftstore_user')) || {};
+      profileName.textContent = userData.name || 'User';
+      profileEmail.textContent = userData.email || 'user@example.com';
+    }
+
+    function toggleProfileMenu() {
+      profileMenu.classList.toggle('open');
+      profileMenu.setAttribute('aria-hidden', profileMenu.classList.contains('open') ? 'false' : 'true');
+    }
+
+    function closeProfileMenu() {
+      profileMenu.classList.remove('open');
+      profileMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    function viewProfile() {
+      closeProfileMenu();
+      window.location.href = 'view-profile.html';
+    }
+
+    function editProfile() {
+      closeProfileMenu();
+      window.location.href = 'edit-profile.html';
+    }
+
+    function viewSettings() {
+      closeProfileMenu();
+      window.location.href = 'settings.html';
+    }
+
+    function viewOrders() {
+      closeProfileMenu();
+      window.location.href = 'my-orders.html';
+    }
+
+    function viewFavorites() {
+      closeProfileMenu();
+      window.location.href = 'favorites.html';
+    }
+
+    profileBtn.addEventListener('click', toggleProfileMenu);
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.profile-dropdown')) {
+        closeProfileMenu();
+      }
+    });
+
+    // Logout modal handlers
+    const logoutYesBtn = document.getElementById('logoutYesBtn');
+    const logoutNoBtn = document.getElementById('logoutNoBtn');
+    const logoutModalOverlay = document.getElementById('logoutModalOverlay');
+    const logoutModal = document.getElementById('logoutModal');
+
+    function closeLogoutModal() {
+      logoutModal.classList.remove('open');
+      logoutModal.setAttribute('aria-hidden', 'true');
+    }
+
+    logoutYesBtn.addEventListener('click', function() {
+      window.location.href = 'login.html';
+    });
+
+    logoutNoBtn.addEventListener('click', closeLogoutModal);
+    logoutModalOverlay.addEventListener('click', closeLogoutModal);
+
+    // Modal overlay handlers
+    document.getElementById('reviewModalOverlay').addEventListener('click', closeReviewModal);
+    document.getElementById('addReviewModalOverlay').addEventListener('click', () => toggleAddReview(true));
+
+    // Initial render
+    loadUserProfile();
+    renderItemRatings();
+  </script>
+</body>
+</html>

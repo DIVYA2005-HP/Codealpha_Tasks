@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CraftStore</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+        <img  class="background-img" src="images/image1.png" alt="CraftStore" class="background">
+
+    <div class="card" style="max-width:420px; margin:40px auto;">
+        <h1 style="text-align:center">Login</h1>
+        <form class="signup-form" id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">Email or Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter email or username" required>
+                <span class="error-message" id="usernameError"></span>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+            <button type="submit" class="submit-btn">Login</button>
+            <div class="form-footer">
+                <a href="register.html" class="auth-link">Don't have an account? Register</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        // Real-time validation
+        usernameInput.addEventListener('blur', validateUsername);
+        usernameInput.addEventListener('input', () => {
+            if (document.getElementById('usernameError').textContent) {
+                validateUsername();
+            }
+        });
+
+        passwordInput.addEventListener('blur', validatePassword);
+        passwordInput.addEventListener('input', () => {
+            if (document.getElementById('passwordError').textContent) {
+                validatePassword();
+            }
+        });
+
+        function validateUsername() {
+            const username = usernameInput.value.trim();
+            const errorEl = document.getElementById('usernameError');
+            
+            if (!username) {
+                errorEl.textContent = '❌ Email or username is required';
+                usernameInput.classList.add('input-error');
+                return false;
+            }
+
+            if (username.length > 254) {
+                errorEl.textContent = '❌ Email or username is too long';
+                usernameInput.classList.add('input-error');
+                return false;
+            }
+
+            // Improved email regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            // Username regex: 3-20 chars, alphanumeric, underscore, hyphen
+            const usernameRegex = /^[a-zA-Z0-9_-]{3,20}$/;
+            
+            const isEmail = emailRegex.test(username);
+            const isUsername = usernameRegex.test(username);
+
+            if (!isEmail && !isUsername) {
+                if (username.includes('@')) {
+                    errorEl.textContent = '❌ Invalid email format (e.g., user@example.com)';
+                } else if (username.length < 3) {
+                    errorEl.textContent = '❌ Username must be at least 3 characters';
+                } else if (username.length > 20) {
+                    errorEl.textContent = '❌ Username cannot exceed 20 characters';
+                } else {
+                    errorEl.textContent = '❌ Username can only contain letters, numbers, underscore, and hyphen';
+                }
+                usernameInput.classList.add('input-error');
+                return false;
+            }
+
+            errorEl.textContent = '✓ Valid';
+            errorEl.style.color = '#4caf50';
+            usernameInput.classList.remove('input-error');
+            return true;
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            const errorEl = document.getElementById('passwordError');
+            
+            if (!password) {
+                errorEl.textContent = '❌ Password is required';
+                errorEl.style.color = '#d32f2f';
+                passwordInput.classList.add('input-error');
+                return false;
+            }
+
+            if (password.length < 8) {
+                errorEl.textContent = '❌ Password must be at least 8 characters';
+                errorEl.style.color = '#d32f2f';
+                passwordInput.classList.add('input-error');
+                return false;
+            }
+
+            if (password.length > 128) {
+                errorEl.textContent = '❌ Password cannot exceed 128 characters';
+                errorEl.style.color = '#d32f2f';
+                passwordInput.classList.add('input-error');
+                return false;
+            }
+
+            errorEl.textContent = '✓ Valid';
+            errorEl.style.color = '#4caf50';
+            passwordInput.classList.remove('input-error');
+            return true;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            // Validate all fields
+            const isUsernameValid = validateUsername();
+            const isPasswordValid = validatePassword();
+
+            if (isUsernameValid && isPasswordValid) {
+                const username = usernameInput.value.trim();
+                
+                // Save user data to localStorage
+                localStorage.setItem('craftstore_user', JSON.stringify({
+                    name: username,
+                    email: username.includes('@') ? username : username + '@example.com'
+                }));
+                
+                // Show success message
+                showSuccessMessage('Login successful! Redirecting...');
+                
+                // Redirect to dashboard after 1 second
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const form = document.getElementById('loginForm');
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.textContent = '✓ ' + message;
+            form.insertBefore(successMsg, form.firstChild);
+            setTimeout(() => successMsg.remove(), 2000);
+        }
+    </script>
+</body>
+</html>

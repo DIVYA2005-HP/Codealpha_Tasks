@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #fbf9f7, white);
+      padding: 40px 20px;
+    }
+    .settings-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .settings-header {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 30px 40px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #8b4513, #a0522d);
+      color: white;
+    }
+    .settings-header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .settings-sidebar {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .settings-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .settings-nav-item {
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .settings-nav-item:last-child {
+      border-bottom: none;
+    }
+    .settings-nav-link {
+      display: block;
+      padding: 16px 20px;
+      color: #333;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    .settings-nav-link:hover {
+      background: #f5f5f5;
+      color: #8b4513;
+    }
+    .settings-nav-link.active {
+      background: #f5f5f5;
+      color: #8b4513;
+      border-left-color: #8b4513;
+      font-weight: 600;
+    }
+    .settings-content {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+    }
+    .settings-section {
+      display: none;
+    }
+    .settings-section.active {
+      display: block;
+    }
+    .settings-section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+      margin: 0 0 24px 0;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .settings-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+    .settings-item-info h3 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+    .settings-item-info p {
+      margin: 0;
+      font-size: 13px;
+      color: #999;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      background: #ddd;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      padding: 0;
+    }
+    .toggle-switch.active {
+      background: #8b4513;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: all 0.3s ease;
+    }
+    .toggle-switch.active::after {
+      left: 24px;
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: #8b4513;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #a0522d;
+      transform: translateY(-2px);
+    }
+    .btn-danger {
+      background: #f0f0f0;
+      color: #d32f2f;
+      border: 1px solid #ddd;
+    }
+    .btn-danger:hover {
+      background: #ffebee;
+      border-color: #d32f2f;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .password-field {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .password-field input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .password-field input:focus {
+      outline: none;
+      border-color: #8b4513;
+      box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+    }
+    .success-message {
+      background: #e8f5e9;
+      border: 1px solid #4caf50;
+      color: #2e7d32;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+      <h1>Settings</h1>
+    </div>
+
+    <div class="settings-layout">
+      <div class="settings-sidebar">
+        <ul class="settings-nav">
+          <li class="settings-nav-item">
+            <a class="settings-nav-link active" onclick="switchTab('notifications')">🔔 Notifications</a>
+          </li>
+          <li class="settings-nav-item">
+            <a class="settings-nav-link" onclick="switchTab('privacy')">🔒 Privacy & Security</a>
+          </li>
+          <li class="settings-nav-item">
+            <a class="settings-nav-link" onclick="switchTab('payment')">💳 Payment Methods</a>
+          </li>
+          <li class="settings-nav-item">
+            <a class="settings-nav-link" onclick="switchTab('preferences')">⚙️ Preferences</a>
+          </li>
+          <li class="settings-nav-item">
+            <a class="settings-nav-link" onclick="switchTab('account')">👤 Account</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="settings-content">
+        <div class="success-message" id="successMessage">✓ Settings saved successfully!</div>
+
+        <!-- Notifications Settings -->
+        <div class="settings-section active" id="notifications">
+          <h2>Notification Preferences</h2>
+          
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Email Notifications</h3>
+              <p>Receive order updates via email</p>
+            </div>
+            <button class="toggle-switch active" onclick="toggleSetting(this, 'emailNotif')"></button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>SMS Notifications</h3>
+              <p>Get important updates via SMS</p>
+            </div>
+            <button class="toggle-switch" onclick="toggleSetting(this, 'smsNotif')"></button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Marketing Emails</h3>
+              <p>Receive promotions and new arrivals</p>
+            </div>
+            <button class="toggle-switch active" onclick="toggleSetting(this, 'marketingEmail')"></button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Order Status Updates</h3>
+              <p>Track your orders in real-time</p>
+            </div>
+            <button class="toggle-switch active" onclick="toggleSetting(this, 'orderUpdates')"></button>
+          </div>
+        </div>
+
+        <!-- Privacy & Security Settings -->
+        <div class="settings-section" id="privacy">
+          <h2>Privacy & Security</h2>
+          
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Two-Factor Authentication</h3>
+              <p>Add an extra layer of security to your account</p>
+            </div>
+            <button class="toggle-switch" onclick="toggleSetting(this, '2fa')"></button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Data Collection</h3>
+              <p>Allow CraftStore to collect usage data</p>
+            </div>
+            <button class="toggle-switch active" onclick="toggleSetting(this, 'dataCollection')"></button>
+          </div>
+
+          <div style="padding: 20px 0;">
+            <h3 style="font-size: 14px; font-weight: 600; color: #333; margin-bottom: 12px;">Change Password</h3>
+            <div class="password-field">
+              <input type="password" id="currentPassword" placeholder="Current Password">
+              <input type="password" id="newPassword" placeholder="New Password">
+              <input type="password" id="confirmPassword" placeholder="Confirm Password">
+              <button class="btn btn-primary" onclick="changePassword()">Update</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Methods Settings -->
+        <div class="settings-section" id="payment">
+          <h2>Payment Methods</h2>
+          
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Credit/Debit Card</h3>
+              <p>**** **** **** 1234 (Expires 12/25)</p>
+            </div>
+            <button class="btn btn-primary" onclick="editPayment()">Edit</button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Add New Payment Method</h3>
+              <p>Add a card or other payment option</p>
+            </div>
+            <button class="btn btn-primary" onclick="addPayment()">Add</button>
+          </div>
+        </div>
+
+        <!-- Preferences Settings -->
+        <div class="settings-section" id="preferences">
+          <h2>Preferences</h2>
+          
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Dark Mode</h3>
+              <p>Use dark theme for better visibility</p>
+            </div>
+            <button class="toggle-switch" onclick="toggleSetting(this, 'darkMode')"></button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Language</h3>
+              <p>Currently set to English</p>
+            </div>
+            <select style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Spanish</option>
+              <option>French</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="settings-section" id="account">
+          <h2>Account</h2>
+          
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Account Status</h3>
+              <p style="color: #2a7a2a;">✓ Active</p>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h3>Member Since</h3>
+              <p>February 14, 2026</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #f0f0f0;">
+            <h3 style="font-size: 14px; font-weight: 600; color: #d32f2f; margin-bottom: 12px;">Danger Zone</h3>
+            <p style="font-size: 13px; color: #999; margin-bottom: 16px;">Once you delete your account, there is no going back. Please be certain.</p>
+            <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName) {
+      // Hide all sections
+      document.querySelectorAll('.settings-section').forEach(el => {
+        el.classList.remove('active');
+      });
+      // Remove active class from all links
+      document.querySelectorAll('.settings-nav-link').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Show selected section
+      document.getElementById(tabName).classList.add('active');
+      // Add active class to clicked link
+      event.target.classList.add('active');
+    }
+
+    function toggleSetting(btn, settingName) {
+      btn.classList.toggle('active');
+      const settings = JSON.parse(localStorage.getItem('craftstore_settings')) || {};
+      settings[settingName] = btn.classList.contains('active');
+      localStorage.setItem('craftstore_settings', JSON.stringify(settings));
+      showSuccess();
+    }
+
+    function changePassword() {
+      const current = document.getElementById('currentPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      if (!current || !newPass || !confirm) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      if (newPass !== confirm) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+
+      // Save password (in real app, this would be sent to server)
+      localStorage.setItem('craftstore_password', newPass);
+      document.getElementById('currentPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+      showSuccess();
+    }
+
+    function editPayment() {
+      alert('Edit payment method feature coming soon!');
+    }
+
+    function addPayment() {
+      alert('Add payment method feature coming soon!');
+    }
+
+    function deleteAccount() {
+      if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        localStorage.clear();
+        alert('Account deleted. Redirecting to login...');
+        window.location.href = 'login.html';
+      }
+    }
+
+    function showSuccess() {
+      const msg = document.getElementById('successMessage');
+      msg.style.display = 'block';
+      setTimeout(() => {
+        msg.style.display = 'none';
+      }, 3000);
+    }
+
+    // Load settings on page load
+    function loadSettings() {
+      const settings = JSON.parse(localStorage.getItem('craftstore_settings')) || {};
+      Object.keys(settings).forEach(key => {
+        const btn = document.querySelector(`button[onclick*="${key}"]`);
+        if (btn && settings[key]) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    loadSettings();
+  </script>
+</body>
+</html>

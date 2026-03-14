@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #fbf9f7, white);
+      padding: 40px 20px;
+    }
+    .orders-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .orders-header {
+      background: linear-gradient(135deg, #8b4513, #a0522d);
+      color: white;
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .orders-header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .orders-body {
+      padding: 40px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    .empty-state h2 {
+      font-size: 20px;
+      color: #333;
+      margin: 0 0 10px 0;
+    }
+    .empty-state p {
+      color: #999;
+      margin: 0 0 30px 0;
+    }
+    .order-card {
+      background: #f9f9f9;
+      border: 1px solid #f0f0f0;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .order-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .order-id {
+      font-weight: 700;
+      color: #333;
+      font-size: 14px;
+    }
+    .order-date {
+      color: #999;
+      font-size: 13px;
+    }
+    .order-status {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-delivered {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .status-processing {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+    .status-shipped {
+      background: #fff3e0;
+      color: #e65100;
+    }
+    .status-cancelled {
+      background: #ffebee;
+      color: #c62828;
+    }
+    .order-items {
+      margin-bottom: 16px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    .item-name {
+      font-weight: 500;
+      color: #333;
+      flex: 1;
+    }
+    .item-qty {
+      color: #999;
+      font-size: 13px;
+      margin: 0 16px;
+    }
+    .item-price {
+      font-weight: 600;
+      color: #8b4513;
+      min-width: 80px;
+      text-align: right;
+    }
+    .order-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+    .order-total {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .total-label {
+      font-size: 12px;
+      color: #999;
+    }
+    .total-amount {
+      font-size: 20px;
+      font-weight: 700;
+      color: #8b4513;
+    }
+    .order-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: #8b4513;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #a0522d;
+    }
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    .btn-secondary:hover {
+      background: #e8e8e8;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #8b4513;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="orders-container">
+    <div class="orders-header">
+      <div>
+        <a href="dashboard.html" class="back-link" style="color: white;">← Back to Dashboard</a>
+        <h1>My Orders</h1>
+      </div>
+    </div>
+
+    <div class="orders-body">
+      <div id="ordersContent"></div>
+    </div>
+  </div>
+
+  <script>
+    function renderOrders() {
+      const ordersContent = document.getElementById('ordersContent');
+      const orders = JSON.parse(localStorage.getItem('craftstore_orders')) || [];
+
+      if (orders.length === 0) {
+        ordersContent.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📦</div>
+            <h2>No Orders Yet</h2>
+            <p>You haven't placed any orders yet. Start shopping now!</p>
+            <button class="btn btn-primary" onclick="window.location.href='dashboard.html'" style="display: inline-block;">Continue Shopping</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      orders.forEach((order, index) => {
+        const statusClass = `status-${order.status || 'processing'}`;
+        const statusLabel = order.status ? order.status.charAt(0).toUpperCase() + order.status.slice(1) : 'Processing';
+        
+        let itemsHtml = '';
+        if (order.items && order.items.length > 0) {
+          order.items.forEach(item => {
+            itemsHtml += `
+              <div class="order-item">
+                <span class="item-name">${item.name}</span>
+                <span class="item-qty">Qty: ${item.qty || 1}</span>
+                <span class="item-price">₹${(item.price * (item.qty || 1)).toFixed(2)}</span>
+              </div>
+            `;
+          });
+        }
+
+        html += `
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <div class="order-id">Order #${(1000 + index + 1)}</div>
+                <div class="order-date">${new Date(order.date || Date.now()).toLocaleDateString()}</div>
+              </div>
+              <span class="order-status ${statusClass}">${statusLabel}</span>
+            </div>
+            <div class="order-items">
+              ${itemsHtml || '<div style="color: #999; padding: 12px 0;">No items in this order</div>'}
+            </div>
+            <div class="order-footer">
+              <div class="order-total">
+                <span class="total-label">Total Amount</span>
+                <span class="total-amount">₹${(order.total || 0).toFixed(2)}</span>
+              </div>
+              <div class="order-actions">
+                <button class="btn btn-secondary" onclick="viewOrderDetails(${index})">View Details</button>
+                <button class="btn btn-primary" onclick="Track(${index})">Track Order</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      ordersContent.innerHTML = html;
+    }
+
+    function viewOrderDetails(index) {
+      const orders = JSON.parse(localStorage.getItem('craftstore_orders')) || [];
+      const order = orders[index];
+      alert(`Order #${(1000 + index + 1)} Details:\n\nStatus: ${order.status || 'Processing'}\nDate: ${new Date(order.date || Date.now()).toLocaleDateString()}\nTotal: ₹${order.total.toFixed(2)}\n\nDetails page coming soon!`);
+    }
+
+    function Track(index) {
+      const orders = JSON.parse(localStorage.getItem('craftstore_orders')) || [];
+      const order = orders[index];
+      alert(`Tracking Order #${(1000 + index + 1)}:\n\nCurrent Status: ${order.status || 'Processing'}\nEstimated Delivery: ${new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString()}\n\nTracking page coming soon!`);
+    }
+
+    renderOrders();
+  </script>
+</body>
+</html>

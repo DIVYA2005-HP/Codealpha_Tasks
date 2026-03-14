@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VibeSphere Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f4f4;
+display:flex;
+}
+.feed{
+width:520px;
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+/* SIDEBAR */
+
+.sidebar{
+width:220px;
+background:#111;
+color:white;
+height:100vh;
+padding:25px;
+position:fixed;
+}
+
+.logo{
+text-align:center;
+margin-bottom:30px;
+}
+
+.menu{
+list-style:none;
+padding:0;
+}
+
+.menu li{
+margin:15px 0;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px;
+display:block;
+border-radius:6px;
+}
+
+.menu a:hover{
+background:#8a2be2;
+}
+
+/* MAIN WRAPPER */
+
+.main-wrapper{
+margin-left:260px;
+padding:30px;
+display:flex;
+align-items:flex-start;
+}
+
+/* FEED */
+
+.feed{
+width:520px;
+display:flex;
+flex-direction:column;
+gap:25px;
+
+}
+
+/* STORIES */
+
+/* STORIES */
+
+.stories{
+display:flex;
+gap:18px;
+overflow-x:auto;
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+margin-bottom:20px;
+}
+
+.story{
+text-align:center;
+cursor:pointer;
+min-width:70px;
+}
+
+.story img{
+width:65px;
+height:65px;
+border-radius:50%;
+border:3px solid #ff00ff;
+object-fit:cover;
+}
+
+.story p{
+font-size:12px;
+margin-top:5px;
+}
+
+/* ADD STORY */
+
+.add-circle{
+width:65px;
+height:65px;
+border-radius:50%;
+background:#8a2be2;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.add-story{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* CREATE POST */
+
+.create-post{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:25px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.create-post textarea{
+width:100%;
+height:70px;
+padding:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.create-post button{
+margin-top:10px;
+padding:8px 16px;
+background:#8a2be2;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* POSTS */
+
+.post{
+background:white;
+padding:14px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+max-width:520px;
+}
+
+.post-header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+/* FIXED PROFILE IMAGE */
+
+
+
+.post img,
+.post video{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+/* ACTIONS */
+
+.actions{
+display:flex;
+gap:15px;
+margin-top:10px;
+}
+
+.actions button{
+border:none;
+background:#eee;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.actions button:hover{
+background:#ddd;
+}
+
+/* RIGHT PANEL */
+
+.right-panel{
+width:250px;
+}
+
+.suggestion-box{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.user-suggest{
+display:flex;
+align-items:center;
+gap:10px;
+margin:10px 0;
+}
+
+.user-suggest img{
+width:35px;
+height:35px;
+border-radius:50%;
+}
+
+/* STORY VIEWER */
+
+.story-viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.story-viewer img,
+.story-viewer video{
+max-width:80%;
+max-height:80%;
+border-radius:10px;
+}
+
+.close-story{
+position:absolute;
+top:20px;
+right:30px;
+color:white;
+font-size:30px;
+cursor:pointer;
+}
+
+/* MODAL POPUPS */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:25px;
+border-radius:12px;
+width:300px;
+text-align:center;
+}
+
+textarea{
+width:100%;
+height:80px;
+padding:8px;
+}
+
+.modal button{
+margin:5px;
+padding:6px 12px;
+border:none;
+background:#8a2be2;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">VibeSphere</h2>
+
+<ul class="menu">
+<li><a href="dashboard.html">🏠 Home</a></li>
+<li><a href="reels.html">🎬 Reels</a></li>
+<li><a href="profile.html">👤 Profile</a></li>
+<li><a href="notifications.html">🔔 Notifications</a></li>
+<li><a href="messages.html">💬 Messages</a></li>
+<li><a href="settings.html">⚙ Settings</a></li>
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-wrapper">
+
+<div class="feed">
+
+
+<!-- STORIES -->
+
+<div class="stories">
+
+<div class="story add-story">
+<div class="add-circle">+</div>
+<p>Add Story</p>
+</div>
+
+<div class="story" onclick="openStory('images/video2.mp4','video')">
+<img src="https://i.pravatar.cc/100?img=12">
+<p>Rahul</p>
+</div>
+
+<div class="story" onclick="openStory('images/video3.mp4','video')">
+<img src="https://i.pravatar.cc/100?img=13">
+<p>Sara</p>
+</div>
+
+<div class="story" onclick="openStory('images/video1.mp4','video')">
+<img src="https://i.pravatar.cc/100?img=14">
+<p>Arjun</p>
+</div>
+
+<div class="story" onclick="openStory('images/video5.mp4','video')">
+
+<img src="https://i.pravatar.cc/100?img=20">
+<p>Meera</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- POST -->
+
+<div class="post">
+
+<div class="post-header">
+<!-- <img src="https://randomuser.me/api/portraits/men/30.jpg" class="avatar"> -->
+<!-- <b>@rahul</b> -->
+</div>
+<div class="post">
+<img src="images/image.png">
+
+<p style="color: #111;">Enjoying vibe song </p>
+
+<div class="actions">
+<button onclick="like(this)">❤️ <span>0</span></button>
+<button onclick="openComment()">💬 Comment</button>
+<button onclick="openShare()">🔗 Share</button>
+</div>
+</div>
+
+
+<div class="post">
+<img src="https://plus.unsplash.com/premium_photo-1673002094195-f18084be89ce?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+<p style="color: #111;">Sunset Vibes </p>
+
+<div class="actions">
+<button onclick="like(this)">❤️ <span>0</span></button>
+<button onclick="openComment()">💬 Comment</button>
+<button onclick="openShare()">🔗 Share</button>
+</div>
+</div>
+
+<div class="post">
+<img src="https://plus.unsplash.com/premium_photo-1733306435632-9860ace48cb9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDJ8fHxlbnwwfHx8fHw%3D">
+
+<p style="color: #111;">Nature Vibes </p>
+
+<div class="actions">
+<button onclick="like(this)">❤️ <span>0</span></button>
+<button onclick="openComment()">💬 Comment</button>
+<button onclick="openShare()">🔗 Share</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+
+
+
+
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORY VIEWER -->
+
+<div class="story-viewer" id="storyViewer">
+<span class="close-story" onclick="closeStory()">✖</span>
+<div id="storyContent"></div>
+</div>
+
+<!-- COMMENT MODAL -->
+
+<div id="commentModal" class="modal">
+
+<div class="modal-content">
+
+<h3>Add Comment</h3>
+
+<textarea id="commentText" placeholder="Write your comment..."></textarea>
+
+<br><br>
+
+<button onclick="submitComment()">Post</button>
+<button onclick="closeComment()">Cancel</button>
+
+</div>
+
+</div>
+
+<!-- SHARE MODAL -->
+
+<div id="shareModal" class="modal">
+
+<div class="modal-content">
+
+<h3>Share Post</h3>
+
+<button onclick="shareWhatsApp()">WhatsApp</button>
+<button onclick="shareInstagram()">Instagram</button>
+<button onclick="copyLink()">Copy Link</button>
+
+<br><br>
+
+<button onclick="closeShare()">Close</button>
+
+</div>
+
+</div>
+
+<script>
+
+function like(btn){
+let count=btn.querySelector("span");
+count.innerText=parseInt(count.innerText)+1;
+}
+
+/* COMMENT MODAL */
+
+function openComment(){
+document.getElementById("commentModal").style.display="flex";
+}
+
+function closeComment(){
+document.getElementById("commentModal").style.display="none";
+}
+
+function submitComment(){
+
+let comment=document.getElementById("commentText").value;
+
+if(comment!=""){
+alert("Comment added: "+comment);
+}
+
+closeComment();
+}
+
+/* SHARE MODAL */
+
+function openShare(){
+document.getElementById("shareModal").style.display="flex";
+}
+
+function closeShare(){
+document.getElementById("shareModal").style.display="none";
+}
+
+function shareWhatsApp(){
+let url=window.location.href;
+window.open(`https://wa.me/?text=${url}`);
+}
+
+function shareInstagram(){
+alert("Instagram sharing works through mobile app.");
+}
+
+function copyLink(){
+navigator.clipboard.writeText(window.location.href);
+alert("Link copied!");
+}
+
+/* CREATE POST */
+
+async function createPost(){
+
+let textarea=document.querySelector(".create-post textarea");
+let text=textarea.value.trim();
+
+if(text===""){
+alert("Please write something before posting");
+return;
+}
+
+try{
+
+let token=localStorage.getItem("token");
+
+let res=await fetch("/api/posts",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({content:text})
+});
+
+if(res.ok){
+
+textarea.value="";
+
+alert("✅ Post Successful!");
+
+loadPosts();   // reload posts from database
+
+}else{
+alert("Failed to post");
+}
+
+}catch(err){
+console.error(err);
+}
+
+}
+
+/* STORY VIEWER */
+
+function openStory(src,type){
+
+let viewer=document.getElementById("storyViewer");
+let content=document.getElementById("storyContent");
+
+content.innerHTML="";
+
+if(type==="image"){
+content.innerHTML=`<img src="${src}">`;
+}else{
+content.innerHTML=`<video src="${src}" autoplay controls></video>`;
+}
+
+viewer.style.display="flex";
+}
+
+function closeStory(){
+document.getElementById("storyViewer").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

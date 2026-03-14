@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftStore - Handicraft & Painting Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <!-- Animated Background -->
+   <script src="script.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <div class="dashboard-bg">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+    <div class="bg-shape shape-4"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="navbar-logo">🎨</div>
+      <div class="navbar-title">
+        <h2>CraftStore</h2>
+        <p>Handmade Creations</p>
+      </div>
+    </div>
+    <div class="navbar-actions">
+      <div class="cart-icon" title="Shopping Cart">🛒</div>
+      <div class="profile-dropdown">
+        <button class="profile-btn" id="profileBtn" title="User Profile">👤</button>
+        <div class="profile-menu" id="profileMenu" aria-hidden="true">
+          <div class="profile-menu-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info">
+              <p class="profile-name" id="profileName">User Name</p>
+              <p class="profile-email" id="profileEmail">user@example.com</p>
+            </div>
+          </div>
+          <div class="profile-menu-divider"></div>
+          <button class="profile-menu-item" onclick="viewProfile()">👁️ View Profile</button>
+          <button class="profile-menu-item" onclick="editProfile()">✏️ Edit Profile</button>
+          <button class="profile-menu-item" onclick="viewSettings()">⚙️ Settings</button>
+          <button class="profile-menu-item" onclick="viewOrders()">📦 My Orders</button>
+          <button class="profile-menu-item" onclick="viewFavorites()">❤️ Favorites</button>
+          <button class="profile-menu-item" onclick="viewRatings()">⭐ Ratings & Reviews</button>
+          <div class="profile-menu-divider"></div>
+          <button class="profile-menu-item logout-item" onclick="logout()">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <h1>CraftStore Gallery</h1>
+      <p>Explore Beautiful Handcrafted & Painted Items</p>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <button class="filter-btn active" onclick="filterItems('all')">All Items</button>
+      <button class="filter-btn" onclick="filterItems('handicraft')">Handicraft</button>
+      <button class="filter-btn" onclick="filterItems('painting')">Paintings</button>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="items-grid">
+      
+      <!-- Item 1: Wooden Jewelry Box -->
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1582803112160-1e4418e285a1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHdvb2RlbiUyMGpld2VsbGVyeSUyMGJveHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Wooden Jewelry Box</h3>
+          <p class="item-description">Handcrafted wooden jewelry box with intricate carvings and velvet lining.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (48 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🔨 Carved Wood</span>
+            <span class="item-size">📏 8x6 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹900</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Wooden Jewelry Box')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Abstract Acrylic Painting -->
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://plus.unsplash.com/premium_photo-1671466571647-f4c872e34978?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWJzdHJhY3QlMjBhY3J5bGljJTIwcGFpbnRpbmd8ZW58MHx8MHx8fDA%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Abstract Acrylic Painting</h3>
+          <p class="item-description">Modern abstract artwork created with premium acrylic paints on canvas.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (32 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎨 Acrylic on Canvas</span>
+            <span class="item-size">📏 24x18 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹8999</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Abstract Acrylic Painting')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Ceramic Pot -->
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1608110546381-a29025c9e878?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y2VyYW1pYyUyMHBvdHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Hand-Thrown Ceramic Pot</h3>
+          <p class="item-description">Artisanal ceramic pot hand-thrown on a pottery wheel with traditional glaze.</p>
+          <div class="rating">⭐⭐⭐⭐ (26 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🏺 Ceramic</span>
+            <span class="item-size">📏 10 inches diameter</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹5499</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Hand-Thrown Ceramic Pot')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Watercolor Landscape -->
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1719339838369-619290bd5feb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHdhdGVyY29sb3IlMjBsYW5kc2NhcGV8ZW58MHx8MHx8fDA%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Watercolor Landscape</h3>
+          <p class="item-description">Beautiful watercolor painting depicting serene mountain landscape with natural colors.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (55 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎨 Watercolor on Paper</span>
+            <span class="item-size">📏 16x12 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹5999</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Watercolor Landscape')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1632761644913-0da6105863cb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TWFjcmFtJUMzJUE5JTIwV2FsbCUyMEhhbmdpbmd8ZW58MHx8MHx8fDA%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Macramé Wall Hanging</h3>
+          <p class="item-description">Intricately knotted macramé wall hanging made from natural cotton cord.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (41 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🧵 Cotton Cord</span>
+            <span class="item-size">📏 28 inches length</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹3199</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Macramé Wall Hanging')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1681235853905-036b51f11e8c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8b2lsJTIwcGFpbnRpbmclMjBwb3J0cmFpdHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Oil Painting Portrait</h3>
+          <p class="item-description">Professional oil painting portrait with attention to detail and rich color palette.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (67 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎨 Oil on Canvas</span>
+            <span class="item-size">📏 20x16 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹10399</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>              <button class="buy-now-btn">💰 Buy Now</button>              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Oil Painting Portrait')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1607629155006-2391d17b940f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fEhhbmR3b3ZlbiUyMERlY29yYXRpdmUlMjBCYXNrZXR8ZW58MHx8MHx8fDA%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Handwoven Decorative Basket</h3>
+          <p class="item-description">Traditional handwoven basket made with natural jute and eco-friendly materials.</p>
+          <div class="rating">⭐⭐⭐⭐ (33 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🧺 Jute & Rattan</span>
+            <span class="item-size">📏 12x10 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹2699</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <button class="buy-now-btn">💰 Buy Now</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Handwoven Decorative Basket')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://plus.unsplash.com/premium_photo-1756137116440-0a2b0bf8c3bf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Q29udGVtcG9yYXJ5JTIwTWl4ZWQlMjBNZWRpYSUyMEFydHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Contemporary Mixed Media Art</h3>
+          <p class="item-description">Unique mixed media artwork combining paint, collage, and texture for visual depth.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (44 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎨 Mixed Media</span>
+            <span class="item-size">📏 22x20 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹7899</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>
+              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Contemporary Mixed Media Art')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1638410644502-e622c5c11e61?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fEhhbmRjcmFmdGVkJTIwTGVhdGhlciUyMFdhbGxldHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Handcrafted Leather Wallet</h3>
+          <p class="item-description">Premium leather wallet handcrafted with traditional tools and natural finish.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (59 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎒 Premium Leather</span>
+            <span class="item-size">📏 4x3.5 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹5349</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>              <button class="buy-now-btn">💰 Buy Now</button>              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Handcrafted Leather Wallet')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1748724353331-51722ac1e39d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8RmxvcmFsJTIwT2lsJTIwUGFpbnRpbmd8ZW58MHx8MHx8fDA%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Floral Oil Painting</h3>
+          <p class="item-description">Elegant oil painting featuring vibrant flowers with detailed brushwork and textures.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (38 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🎨 Oil on Canvas</span>
+            <span class="item-size">📏 18x24 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹5300</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>              <button class="buy-now-btn">💰 Buy Now</button>              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Floral Oil Painting')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="item-card" data-category="handicraft">
+        <div class="item-image" style="background-image: url('https://media.istockphoto.com/id/473127362/photo/chinese-dragon-sculpture.jpg?s=612x612&w=0&k=20&c=ReWOIFPmgcIQObepU6d_zQn1d49gYCReouOepirbNvI=');"></div>
+        <div class="item-content">
+          <span class="item-category">Handicraft</span>
+          <h3 class="item-name">Artistic Wood Carving</h3>
+          <p class="item-description">Hand-carved wooden sculpture showcasing intricate details and artistic craftsmanship.</p>
+          <div class="rating">⭐⭐⭐⭐⭐ (51 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🔨 Teak Wood</span>
+            <span class="item-size">📏 12 inches height</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹4000</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>              <button class="buy-now-btn">💰 Buy Now</button>              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Artistic Wood Carving')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 12: Digital Painting Print -->
+      <div class="item-card" data-category="painting">
+        <div class="item-image" style="background-image: url('https://images.unsplash.com/photo-1769120062128-da53fc05d94d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fE1vZGVybiUyMERpZ2l0YWwlMjBBcnQlMjBQcmludHxlbnwwfHwwfHx8MA%3D%3D');"></div>
+        <div class="item-content">
+          <span class="item-category">Painting</span>
+          <h3 class="item-name">Modern Digital Art Print</h3>
+          <p class="item-description">Contemporary digital artwork printed on premium archival paper with vibrant colors.</p>
+          <div class="rating">⭐⭐⭐⭐ (29 reviews)</div>
+          <div class="item-details">
+            <span class="item-material">🖼️ Digital Print</span>
+            <span class="item-size">📏 12x16 inches</span>
+          </div>
+          <div class="item-footer">
+            <span class="item-price">₹2999</span>
+            <div class="item-actions">
+              <button class="add-to-cart-btn">Add to Cart</button>              <button class="buy-now-btn">💰 Buy Now</button>              <div class="item-secondary-actions">
+                <button class="view-details-btn">📋 Details</button>
+                <button class="favorite-btn" onclick="toggleFavorite(this, 'Modern Digital Art Print')">🤍</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- cart items injected here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">Rs0</span></div>
+      <div class="cart-actions">
+        <button class="clear-cart-btn" id="clearCartBtn">Clear</button>
+        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="logout-modal" id="logoutModal" aria-hidden="true">
+    <div class="logout-modal-overlay" id="logoutModalOverlay"></div>
+    <div class="logout-modal-card">
+      <h2>Are you sure you want to logout?</h2>
+      <p>You will be redirected to the login page.</p>
+      <div class="logout-modal-actions">
+        <button id="logoutYesBtn" class="logout-yes-btn">Yes</button>
+        <button id="logoutNoBtn" class="logout-no-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterItems(category) {
+      const items = document.querySelectorAll('.item-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      // Update active button
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter items
+      items.forEach(item => {
+        if (category === 'all') {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = item.getAttribute('data-category') === category ? 'flex' : 'none';
+        }
+      });
+    }
+
+    // Add to cart, cart drawer, and persistence
+    const CART_KEY = 'craftstore_cart_v1';
+
+    function parsePrice(text){
+      if(!text) return 0;
+      const num = text.toString().replace(/[^0-9.]/g,'');
+      return parseFloat(num) || 0;
+    }
+
+    function getCart(){
+      try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){return []}
+    }
+
+    function saveCart(cart){
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCartCount();
+      renderCart();
+    }
+
+    function addToCart(item){
+      const cart = getCart();
+      const existing = cart.find(i => i.name === item.name);
+      if(existing){ existing.qty += 1; }
+      else{ cart.push({...item, qty:1}); }
+      saveCart(cart);
+    }
+
+    function removeFromCart(name){
+      let cart = getCart().filter(i=>i.name!==name);
+      saveCart(cart);
+    }
+
+    function changeQty(name, delta){
+      const cart = getCart();
+      const it = cart.find(i=>i.name===name);
+      if(!it) return;
+      it.qty = Math.max(0, it.qty + delta);
+      const filtered = cart.filter(i=>i.qty>0);
+      saveCart(filtered);
+    }
+
+    function computeTotal(){
+      return getCart().reduce((sum,it)=> sum + (it.price * (it.qty||1)), 0);
+    }
+
+    function renderCartCount(){
+      const totalItems = getCart().reduce((s,i)=> s + (i.qty||0), 0);
+      let badge = document.querySelector('.cart-count');
+      if(!badge){
+        badge = document.createElement('span');
+        badge.className = 'cart-count';
+        document.querySelector('.cart-icon').appendChild(badge);
+      }
+      badge.textContent = totalItems;
+      badge.style.display = totalItems ? 'inline-flex' : 'none';
+    }
+
+    function renderCart(){
+      const body = document.getElementById('cartBody');
+      body.innerHTML = '';
+      const cart = getCart();
+      if(cart.length === 0){
+        body.innerHTML = '<div style="padding:18px;color:#666">Your cart is empty.</div>';
+      } else {
+        cart.forEach(it => {
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+            <div style="flex:1">
+              <div class="ci-name">${it.name}</div>
+              <div class="ci-meta">Rs ${ (it.price).toFixed(2) } &middot; <span>${it.qty} qty</span></div>
+            </div>
+            <div class="ci-qty">
+              <button data-name="${it.name}" class="qty-dec">−</button>
+              <span style="min-width:28px;text-align:center;display:inline-block">${it.qty}</span>
+              <button data-name="${it.name}" class="qty-inc">+</button>
+              <button data-name="${it.name}" class="remove-item" style="margin-left:8px;color:#c33;background:transparent;border:none;">Remove</button>
+            </div>
+          `;
+          body.appendChild(div);
+        });
+      }
+      document.getElementById('cartTotal').textContent = 'Rs' + computeTotal().toFixed(2);
+
+      // wire qty and remove buttons
+      body.querySelectorAll('.qty-inc').forEach(b=> b.addEventListener('click', ()=> changeQty(b.dataset.name, +1)));
+      body.querySelectorAll('.qty-dec').forEach(b=> b.addEventListener('click', ()=> changeQty(b.dataset.name, -1)));
+      body.querySelectorAll('.remove-item').forEach(b=> b.addEventListener('click', ()=> removeFromCart(b.dataset.name)));
+    }
+
+    // Attach add-to-cart handlers
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const card = this.closest('.item-card');
+        const itemName = card.querySelector('.item-name').textContent.trim();
+        const priceText = card.querySelector('.item-price').textContent.trim();
+        const price = parsePrice(priceText);
+        addToCart({name: itemName, price});
+      });
+    });
+
+    // Attach buy-now handlers
+    document.querySelectorAll('.buy-now-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const card = this.closest('.item-card');
+        const itemName = card.querySelector('.item-name').textContent.trim();
+        const priceText = card.querySelector('.item-price').textContent.trim();
+        const price = parsePrice(priceText);
+        
+        // Show loading state
+        const originalText = this.textContent;
+        this.disabled = true;
+        this.style.opacity = '0.7';
+        this.textContent = '⏳ Processing...';
+        
+        addToCart({name: itemName, price});
+        
+        // Show notification and redirect
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.disabled = false;
+          this.style.opacity = '1';
+          window.location.href = 'checkout.html';
+        }, 600);
+      });
+    });
+
+    // view details: navigate to details.html with item data in query params
+    document.querySelectorAll('.view-details-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const card = this.closest('.item-card');
+        const itemName = card.querySelector('.item-name').textContent.trim();
+        const itemDesc = card.querySelector('.item-description').textContent.trim();
+        const priceText = card.querySelector('.item-price').textContent.trim();
+        // get background-image url from .item-image
+        const imgEl = card.querySelector('.item-image');
+        let bg = window.getComputedStyle(imgEl).backgroundImage || '';
+        let imgUrl = '';
+        if(bg && bg !== 'none'){
+          imgUrl = bg.replace(/^url\("?|'?/, '').replace(/"?|'?\)$/, '');
+        }
+        const qs = new URLSearchParams({
+          name: itemName,
+          price: priceText,
+          img: imgUrl,
+          desc: itemDesc
+        }).toString();
+        window.location.href = 'details.html?' + qs;
+      });
+    });
+
+    // Navbar logout
+    function logout() {
+      const logoutModal = document.getElementById('logoutModal');
+      logoutModal.classList.add('open');
+      logoutModal.setAttribute('aria-hidden', 'false');
+    }
+
+    // Logout modal handlers
+    const logoutModal = document.getElementById('logoutModal');
+    const logoutYesBtn = document.getElementById('logoutYesBtn');
+    const logoutNoBtn = document.getElementById('logoutNoBtn');
+    const logoutModalOverlay = document.getElementById('logoutModalOverlay');
+
+    function closeLogoutModal() {
+      logoutModal.classList.remove('open');
+      logoutModal.setAttribute('aria-hidden', 'true');
+    }
+
+    logoutYesBtn.addEventListener('click', function() {
+      window.location.href = 'login.html';
+    });
+
+    logoutNoBtn.addEventListener('click', closeLogoutModal);
+    logoutModalOverlay.addEventListener('click', closeLogoutModal);
+
+    // Profile dropdown handlers
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+
+    // Load user info from localStorage (set during login)
+    function loadUserProfile() {
+      const userData = JSON.parse(localStorage.getItem('craftstore_user')) || {};
+      profileName.textContent = userData.name || 'User';
+      profileEmail.textContent = userData.email || 'user@example.com';
+    }
+
+    function toggleProfileMenu() {
+      profileMenu.classList.toggle('open');
+      profileMenu.setAttribute('aria-hidden', profileMenu.classList.contains('open') ? 'false' : 'true');
+    }
+
+    function closeProfileMenu() {
+      profileMenu.classList.remove('open');
+      profileMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    profileBtn.addEventListener('click', toggleProfileMenu);
+
+    // Close profile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.profile-dropdown')) {
+        closeProfileMenu();
+      }
+    });
+
+    // Profile menu item handlers
+    function viewProfile() {
+      closeProfileMenu();
+      window.location.href = 'view-profile.html';
+    }
+
+    function editProfile() {
+      closeProfileMenu();
+      window.location.href = 'edit-profile.html';
+    }
+
+    function viewSettings() {
+      closeProfileMenu();
+      window.location.href = 'settings.html';
+    }
+
+    function viewOrders() {
+      closeProfileMenu();
+      window.location.href = 'my-orders.html';
+    }
+
+    function viewFavorites() {
+      closeProfileMenu();
+      window.location.href = 'favorites.html';
+    }
+
+    function viewRatings() {
+      closeProfileMenu();
+      window.location.href = 'ratings.html';
+    }
+
+    // Cart drawer open/close
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartIcon = document.querySelector('.cart-icon');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function openCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); renderCart(); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+
+    cartIcon.addEventListener('click', function(){ openCart(); });
+    closeCartBtn.addEventListener('click', closeCart);
+    clearCartBtn.addEventListener('click', function(){ if(confirm('Clear cart?')){ localStorage.removeItem(CART_KEY); renderCartCount(); renderCart(); }});
+    checkoutBtn.addEventListener('click', function(){ 
+      const cart = getCart();
+      if(cart.length === 0){
+        alert('Please add items to your cart before checking out.');
+      } else {
+        window.location.href = 'checkout.html';
+      }
+    });
+
+    // Favorite feature
+    const FAVORITES_KEY = 'craftstore_favorites';
+
+    function getFavorites(){
+      try{ return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || []; }catch(e){return []}
+    }
+
+    function saveFavorites(favorites){
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(btn, itemName){
+      let favorites = getFavorites();
+      const index = favorites.indexOf(itemName);
+      
+      if(index > -1){
+        favorites.splice(index, 1);
+        btn.textContent = '🤍';
+      } else {
+        favorites.push(itemName);
+        btn.textContent = '❤️';
+      }
+      
+      saveFavorites(favorites);
+    }
+
+    function initializeFavorites(){
+      const favorites = getFavorites();
+      const favoriteButtons = document.querySelectorAll('.favorite-btn');
+      favoriteButtons.forEach(btn => {
+        const itemName = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+        if(favorites.includes(itemName)){
+          btn.textContent = '❤️';
+        }
+      });
+    }
+
+    // initial render
+    loadUserProfile();
+    initializeFavorites();
+    renderCartCount();
+    renderCart();
+  </script>
+</body>
+</html>

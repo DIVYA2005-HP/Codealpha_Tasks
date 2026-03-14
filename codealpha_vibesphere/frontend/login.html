@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>VIBE Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-card fade-in">
+  <h1 class="logo">VIBE</h1>
+  <h3>Welcome Back</h3>
+
+  <input type="email" id="loginEmail" placeholder="Email">
+  <input type="password" id="loginPassword" placeholder="Password">
+
+ <button class="auth-btn" onclick="loginUser()">Login</button>
+
+  <p>Don't have account? <a href="register.html">Register</a></p>
+
+  <div id="loginSuccess" class="success-icon hidden">✔</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

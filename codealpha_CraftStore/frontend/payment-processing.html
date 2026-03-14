@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Processing Payment - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #f7efe6 0%, #fffefe 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .processing-container {
+      text-align: center;
+      background: white;
+      padding: 60px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .processing-animation {
+      margin: 30px 0;
+    }
+
+    .spinner {
+      border: 5px solid #f0e6d8;
+      border-top: 5px solid #8b4513;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .processing-title {
+      font-size: 28px;
+      color: #333;
+      margin: 30px 0 10px;
+      font-weight: 700;
+    }
+
+    .processing-subtitle {
+      font-size: 16px;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    .processing-text {
+      font-size: 14px;
+      color: #999;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .status-message {
+      margin-top: 30px;
+      padding: 15px;
+      background: #f0f8f4;
+      border-left: 4px solid #27ae60;
+      border-radius: 4px;
+      color: #27ae60;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status-message.show {
+      display: block;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .payment-details {
+      background: #f9f7f3;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      text-align: left;
+      border: 2px solid #e8e0d8;
+    }
+
+    .payment-detail-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e8e0d8;
+      font-size: 14px;
+    }
+
+    .payment-detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .payment-detail-label {
+      color: #666;
+      font-weight: 600;
+    }
+
+    .payment-detail-value {
+      color: #333;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="processing-container">
+    <div class="processing-animation">
+      <div class="spinner"></div>
+    </div>
+
+    <h1 class="processing-title">Processing Payment</h1>
+    <p class="processing-subtitle">Please wait while we process your payment securely</p>
+
+    <div class="payment-details" id="paymentDetails">
+      <div class="payment-detail-item">
+        <span class="payment-detail-label">Order Amount:</span>
+        <span class="payment-detail-value" id="detailTotal">₹0.00</span>
+      </div>
+      <div class="payment-detail-item">
+        <span class="payment-detail-label">Payment Method:</span>
+        <span class="payment-detail-value" id="detailMethod">Card</span>
+      </div>
+      <div class="payment-detail-item">
+        <span class="payment-detail-label">Delivery Type:</span>
+        <span class="payment-detail-value" id="detailDelivery">Standard</span>
+      </div>
+    </div>
+
+    <p class="processing-text">
+      💳 Your transaction is being verified<br>
+      🔒 All payments are secure and encrypted
+    </p>
+
+    <div class="status-message" id="statusMessage">
+      ✓ Payment verified successfully!
+    </div>
+  </div>
+
+  <script>
+    // Get order data from sessionStorage
+    const orderData = JSON.parse(sessionStorage.getItem('orderData')) || {};
+    
+    // Display payment details
+    const paymentMethodMap = {
+      'card': 'Credit/Debit Card',
+      'upi': 'UPI',
+      'wallet': 'Digital Wallet',
+      'netbanking': 'Net Banking',
+      'cod': 'Cash on Delivery'
+    };
+
+    const deliveryMap = {
+      'standard': 'Standard (5-7 days)',
+      'express': 'Express (2-3 days)',
+      'overnight': 'Overnight (Next day)'
+    };
+
+    // Populate details
+    if (orderData.total) {
+      document.getElementById('detailTotal').textContent = '₹' + parseFloat(orderData.total).toFixed(2);
+    }
+    if (orderData.payment && orderData.payment.method) {
+      document.getElementById('detailMethod').textContent = paymentMethodMap[orderData.payment.method] || orderData.payment.method;
+    }
+    if (orderData.delivery) {
+      document.getElementById('detailDelivery').textContent = deliveryMap[orderData.delivery] || orderData.delivery;
+    }
+
+    // Simulate payment processing
+    setTimeout(() => {
+      document.getElementById('statusMessage').classList.add('show');
+    }, 2000);
+
+    // Redirect to success page after processing
+    setTimeout(() => {
+      // Save order data before redirecting
+      sessionStorage.setItem('orderData', JSON.stringify(orderData));
+      window.location.href = 'order-success.html';
+    }, 4000);
+  </script>
+</body>
+</html>

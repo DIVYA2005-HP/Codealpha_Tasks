@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notifications</title>
+  <link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+  background:#fafafa;
+  font-family:Segoe UI, sans-serif;
+}
+
+/* NOTIFICATIONS CONTAINER */
+
+.notifications-container{
+  margin-left:230px;
+  padding:30px;
+}
+
+/* NOTIFICATION CARD */
+
+.notification{
+  display:flex;
+  align-items:center;
+  background:#f9f4f4;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+/* HOVER EFFECT */
+
+.notification:hover{
+  background:#f0f8ff;
+  transform:scale(1.02);
+}
+
+/* PROFILE IMAGE */
+
+.notification img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  margin-right:15px;
+}
+
+/* TEXT AREA */
+
+.notification-text{
+  flex:1;
+  color:#444;
+  font-size:15px;
+}
+
+/* USERNAME */
+
+.username{
+  font-weight:600;
+  color:#111;   /* strong visible color */
+  font-size:16px;
+}
+
+/* TIME */
+
+.time{
+  font-size:12px;
+  color:#777;
+  margin-top:3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2 class="logo glow-text">VibeSphere</h2>
+
+  <ul class="menu">
+    <li><a href="dashboard.html">🏠 Home</a></li>
+    <li><a href="reels.html">🎬 Reels</a></li>
+    <li><a href="profile.html">👤 Profile</a></li>
+    <li><a href="notifications.html" class="active">🔔 Notifications</a></li>
+    <li><a href="messages.html">💬 Messages</a></li>
+  </ul>
+</div>
+
+
+<!-- NOTIFICATIONS -->
+<div class="notifications-container">
+
+<h2 style="color: #111;">🔔 Notifications</h2>
+
+<!-- Notification 1 -->
+<div class="notification">
+<img src="https://i.pravatar.cc/50?img=11">
+<div class="notification-text">
+<span class="username">Rahul Sharma</span> ❤️ liked your post  
+<div class="time">2 minutes ago</div>
+</div>
+</div>
+
+<!-- Notification 2 -->
+<div class="notification">
+<img src="https://i.pravatar.cc/50?img=15">
+<div class="notification-text">
+<span class="username">Ananya Gupta</span> 💬 commented:  
+"Your reel is amazing 🔥"
+<div class="time">10 minutes ago</div>
+</div>
+</div>
+
+<!-- Notification 3 -->
+<div class="notification">
+<img src="https://i.pravatar.cc/50?img=22">
+<div class="notification-text">
+<span class="username">Kiran Patel</span> ❤️ liked your vibe
+<div class="time">30 minutes ago</div>
+</div>
+</div>
+
+<!-- Notification 4 -->
+<div class="notification">
+<img src="https://i.pravatar.cc/50?img=30">
+<div class="notification-text">
+<span class="username">Priya Reddy</span> 💬 commented:  
+"Where did you shoot this video?"
+<div class="time">1 hour ago</div>
+</div>
+</div>
+
+<!-- Notification 5 -->
+<div class="notification">
+<img src="https://i.pravatar.cc/50?img=35">
+<div class="notification-text">
+<span class="username">Arjun Verma</span> started following you
+<div class="time">2 hours ago</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

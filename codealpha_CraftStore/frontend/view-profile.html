@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Profile - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #fbf9f7, white);
+      padding: 40px 20px;
+    }
+    .profile-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .profile-header {
+      background: linear-gradient(135deg, #8b4513, #a0522d);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      margin: 0 auto 20px;
+      border: 3px solid white;
+    }
+    .profile-header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+    }
+    .profile-header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+    .profile-body {
+      padding: 40px;
+    }
+    .profile-section {
+      margin-bottom: 32px;
+    }
+    .profile-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin: 0 0 20px 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .profile-field {
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #f0f0f0;
+    }
+    .profile-field-label {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .profile-field-value {
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+    }
+    .profile-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: #8b4513;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #a0522d;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    .btn-secondary:hover {
+      background: #e8e8e8;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #8b4513;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-container">
+    <div class="profile-header">
+      <a href="dashboard.html" class="back-link" style="position: absolute; top: 20px; left: 20px; color: white;">← Back to Dashboard</a>
+      <div class="profile-avatar">👤</div>
+      <h1 id="displayName">User Name</h1>
+      <p>Member since <span id="memberSince">February 2026</span></p>
+    </div>
+
+    <div class="profile-body">
+      <div class="profile-section">
+        <h2>Personal Information</h2>
+        <div class="profile-grid">
+          <div class="profile-field">
+            <div class="profile-field-label">Full Name</div>
+            <div class="profile-field-value" id="fieldName">User Name</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Email Address</div>
+            <div class="profile-field-value" id="fieldEmail">user@example.com</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Phone Number</div>
+            <div class="profile-field-value" id="fieldPhone">+91-XXXXXXXXXX</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Date of Birth</div>
+            <div class="profile-field-value" id="fieldDOB">Not provided</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2>Address Information</h2>
+        <div class="profile-grid">
+          <div class="profile-field">
+            <div class="profile-field-label">Street Address</div>
+            <div class="profile-field-value" id="fieldStreet">Not provided</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">City</div>
+            <div class="profile-field-value" id="fieldCity">Not provided</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">State</div>
+            <div class="profile-field-value" id="fieldState">Not provided</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Postal Code</div>
+            <div class="profile-field-value" id="fieldPostal">Not provided</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2>Account Information</h2>
+        <div class="profile-grid">
+          <div class="profile-field">
+            <div class="profile-field-label">Account Status</div>
+            <div class="profile-field-value" style="color: #2a7a2a;">✓ Active</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Total Orders</div>
+            <div class="profile-field-value" id="totalOrders">0</div>
+          </div>
+          <div class="profile-field">
+            <div class="profile-field-label">Total Spent</div>
+            <div class="profile-field-value" id="totalSpent">₹0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn btn-primary" onclick="window.location.href='edit-profile.html'">Edit Profile</button>
+        <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadProfileData() {
+      const userData = JSON.parse(localStorage.getItem('craftstore_user')) || {};
+      const profileData = JSON.parse(localStorage.getItem('craftstore_profile')) || {};
+      
+      // Basic info
+      displayName.textContent = userData.name || 'User';
+      fieldName.textContent = userData.name || 'User';
+      fieldEmail.textContent = userData.email || 'user@example.com';
+      
+      // Additional profile info
+      fieldPhone.textContent = profileData.phone || '+91-XXXXXXXXXX';
+      fieldDOB.textContent = profileData.dob || 'Not provided';
+      fieldStreet.textContent = profileData.street || 'Not provided';
+      fieldCity.textContent = profileData.city || 'Not provided';
+      fieldState.textContent = profileData.state || 'Not provided';
+      fieldPostal.textContent = profileData.postal || 'Not provided';
+      
+      // Account stats
+      const cart = JSON.parse(localStorage.getItem('craftstore_cart_v1')) || [];
+      const orders = JSON.parse(localStorage.getItem('craftstore_orders')) || [];
+      totalOrders.textContent = orders.length;
+      
+      let totalAmount = 0;
+      orders.forEach(order => {
+        totalAmount += order.total || 0;
+      });
+      totalSpent.textContent = '₹' + totalAmount.toFixed(2);
+    }
+    
+    loadProfileData();
+  </script>
+</body>
+</html>

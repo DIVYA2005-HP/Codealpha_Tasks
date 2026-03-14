@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorites - CraftStore</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(180deg, #fbf9f7, white);
+      padding: 40px 20px;
+    }
+    .favorites-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .favorites-header {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 30px 40px;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #8b4513, #a0522d);
+      color: white;
+    }
+    .favorites-header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .favorite-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .favorite-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .favorite-image {
+      width: 100%;
+      height: 200px;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .favorite-content {
+      padding: 20px;
+    }
+    .favorite-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+      margin: 0 0 8px 0;
+    }
+    .favorite-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #8b4513;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #a0522d;
+    }
+    .btn-danger {
+      background: #f0f0f0;
+      color: #d32f2f;
+      border: 1px solid #ddd;
+    }
+    .btn-danger:hover {
+      background: #ffebee;
+      border-color: #d32f2f;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    .empty-state h2 {
+      font-size: 24px;
+      color: #333;
+      margin: 0 0 12px 0;
+    }
+    .empty-state p {
+      color: #999;
+      margin: 0 0 30px 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="favorites-container">
+    <div class="favorites-header">
+      <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+      <h1>❤️ My Favorites</h1>
+    </div>
+
+    <div id="favoritesContent"></div>
+  </div>
+
+  <script>
+    const itemNames = [
+      'Wooden Jewelry Box',
+      'Abstract Acrylic Painting',
+      'Hand-Thrown Ceramic Pot',
+      'Watercolor Landscape',
+      'Macramé Wall Hanging',
+      'Oil Painting Portrait',
+      'Handwoven Decorative Basket',
+      'Contemporary Mixed Media Art',
+      'Handcrafted Leather Wallet',
+      'Floral Oil Painting',
+      'Artistic Wood Carving',
+      'Modern Digital Art Print'
+    ];
+
+    const itemIcons = {
+      'Wooden Jewelry Box': '📦',
+      'Abstract Acrylic Painting': '🎨',
+      'Hand-Thrown Ceramic Pot': '🏺',
+      'Watercolor Landscape': '🖼️',
+      'Macramé Wall Hanging': '🧵',
+      'Oil Painting Portrait': '👨',
+      'Handwoven Decorative Basket': '🧺',
+      'Contemporary Mixed Media Art': '🎭',
+      'Handcrafted Leather Wallet': '👜',
+      'Floral Oil Painting': '🌸',
+      'Artistic Wood Carving': '🔨',
+      'Modern Digital Art Print': '🖥️'
+    };
+
+    function renderFavorites() {
+      const content = document.getElementById('favoritesContent');
+      const favorites = JSON.parse(localStorage.getItem('craftstore_favorites')) || [];
+
+      if (favorites.length === 0) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">💔</div>
+            <h2>No Favorites Yet</h2>
+            <p>You haven't added any items to your favorites yet. Start exploring!</p>
+            <button class="btn btn-primary" onclick="window.location.href='dashboard.html'" style="display: inline-block;">Browse Items</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '<div class="favorites-grid">';
+      favorites.forEach((itemName, index) => {
+        const icon = itemIcons[itemName] || '❤️';
+        html += `
+          <div class="favorite-card">
+            <div class="favorite-image">${icon}</div>
+            <div class="favorite-content">
+              <h3 class="favorite-name">${itemName}</h3>
+              <div class="favorite-actions">
+                <button class="btn btn-primary" onclick="addToCart('${itemName}')">Add to Cart</button>
+                <button class="btn btn-danger" onclick="removeFavorite('${itemName}', ${index})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+
+      content.innerHTML = html;
+    }
+
+    function removeFavorite(itemName, index) {
+      let favorites = JSON.parse(localStorage.getItem('craftstore_favorites')) || [];
+      favorites = favorites.filter(item => item !== itemName);
+      localStorage.setItem('craftstore_favorites', JSON.stringify(favorites));
+      renderFavorites();
+    }
+
+    function addToCart(itemName) {
+      const CART_KEY = 'craftstore_cart_v1';
+      let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      
+      // Find a price for the item (using a simple mapping)
+      const prices = {
+        'Wooden Jewelry Box': 900,
+        'Abstract Acrylic Painting': 8999,
+        'Hand-Thrown Ceramic Pot': 5499,
+        'Watercolor Landscape': 5999,
+        'Macramé Wall Hanging': 3199,
+        'Oil Painting Portrait': 10399,
+        'Handwoven Decorative Basket': 2699,
+        'Contemporary Mixed Media Art': 7899,
+        'Handcrafted Leather Wallet': 5349,
+        'Floral Oil Painting': 5300,
+        'Artistic Wood Carving': 4000,
+        'Modern Digital Art Print': 2999
+      };
+
+      const price = prices[itemName] || 0;
+      const existing = cart.find(i => i.name === itemName);
+      
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: itemName, price, qty: 1 });
+      }
+      
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      alert(`${itemName} added to cart!`);
+    }
+
+    renderFavorites();
+  </script>
+</body>
+</html>
